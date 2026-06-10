@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Funnel+Sans:ital,wght@0,300..800;1,300..800&family=Story+Script&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Delius&family=Pacifico&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Dosis:wght@200..800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+  color: black;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 5px 20px;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+body.loaded {
+  opacity: 1;
+}
+
+.container {
+  max-width: 500px;
+  width: 100%;
+  max-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+
+}
+
+#mediaContainer {
+  transition: opacity 0.5s ease;
+}
+
+#mediaContainer img,
+#mediaContainer video {
+  width: 100%;
+  border-radius: 15px;
+}
+
+h1 {
+  font-family: "Story Script", sans-serif;
+  color: #ee1263;
+  font-size: 34px;
+  margin-top: 15px;
+  margin-bottom: 20px;
+  text-decoration: underline;
+
+}
+
+/* Image */
+img {
+  width: 100%;
+  border: 1px solid rgb(251, 44, 127);
+  border-radius: 15px;
+  margin-bottom: 20px;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+/* Text */
+h2,
+p {
+  transition: opacity 0.6s ease;
+}
+
+h2 {
+  margin-bottom: 10px;
+  font-family: "Delius", cursive;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+p {
+  font-size: 1.1rem;
+  font-family: "Pacifico", cursive;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+/* Buttons */
+.controls {
+  display: flex;
+  justify-content: space-between;
+}
+
+button {
+  padding: 12px 25px;
+  border: none;
+  font-size: 14px;
+  font-weight: bold;
+  font-family: "Dosis", sans-serif;
+  border-radius: 25px;
+  background: linear-gradient(to right, #ff3f7f, #f30957);
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.08);
+}
+
+/* Final button */
+.final-btn {
+  font-size: 16px;
+  font-weight: bold;
+  font-family: "Dosis", sans-serif;
+  margin-top: 20px;
+  background: linear-gradient(to right, #ff3f7f, #f30957);
+  display: none;
+  justify-self: center;
+
+}

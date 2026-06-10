@@ -1,0 +1,181 @@
+@import url('https://fonts.googleapis.com/css2?family=Funnel+Sans:ital,wght@0,300..800;1,300..800&family=Story+Script&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Dosis:wght@200..800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  height: 90vh;
+  background: #000; /* start fully dark */
+  display: flex;
+  overflow: hidden;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  padding: 10px;
+  opacity: 0;
+  transition: 
+    opacity 1s ease,
+    background 1.5s ease; /* smooth gradient transition */
+}
+
+/* Gradient AFTER typing */
+body.gradient {
+  background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+  background-size: 120% 120%;
+  animation: zoomBg 15s ease-in-out infinite alternate;
+  color: black;
+}
+
+
+@keyframes zoomBg {
+  0% {
+    background-size: 110% 110%;
+  }
+  100% {
+    background-size: 140% 140%;
+  }
+}
+
+body.loaded {
+  opacity: 1;
+}
+
+.container {
+  position: relative;
+  width: 95vw;
+  z-index: 2;
+}
+
+.text{
+  font-family: "Story Script", sans-serif;
+  color: #ee1263;
+  font-size: 34px;
+  text-decoration: underline;
+}
+
+/* Text */
+#text {
+  font-family: "Funnel Sans", sans-serif;
+  font-size: 1.5rem;
+  line-height: 1;
+  min-height: 120px;
+}
+
+/* Cursor */
+#text::after {
+  content: "|";
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+#fireworks {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+
+/* Button */
+button {
+  margin-top: 10px;
+  padding: 15px 28px;
+  font-size: 16px;
+  font-family: "Dosis", sans-serif;
+  font-weight: bold;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(to right, #ff3f7f, #f30957);
+  color: white;
+  cursor: pointer;
+  opacity: 0;
+  transition: 0.3s;
+}
+
+button.show {
+  opacity: 1;
+}
+
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(255, 77, 109, 0.6);
+}
+
+
+/* Hearts */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  color: #ff4d6d;
+  font-size: 20px;
+  animation: floatUp linear infinite;
+}
+
+.glitter {
+  position: absolute;
+  bottom: -20px;
+  color: #ff4d6d;
+  font-size: 20px;
+  animation: floatUp linear infinite;
+}
+
+.glitter2 {
+  position: absolute;
+  bottom: -20px;
+  color: #ff4d6d;
+  font-size: 20px;
+  animation: floatUp linear infinite;
+}
+.glitter3 {
+  position: absolute;
+  bottom: -20px;
+  color: #ff4d6d;
+  font-size: 20px;
+  animation: floatUp linear infinite;
+}
+.glitter4 {
+  position: absolute;
+  bottom: -20px;
+  color: #ff4d6d;
+  font-size: 20px;
+  animation: floatUp linear infinite;
+}
+.glitter5 {
+  position: absolute;
+  bottom: -20px;
+  color: #ff4d6d;
+  font-size: 20px;
+  animation: floatUp linear infinite;
+}
+
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-100vh);
+    opacity: 0;
+  }
+}
+
+
+/* Mobile */
+@media (max-width: 480px) {
+  #text {
+    font-size: 1.2rem;
+  }
+}

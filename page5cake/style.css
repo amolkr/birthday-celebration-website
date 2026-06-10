@@ -1,0 +1,231 @@
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Tangerine:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&family=Delius&family=Meow+Script&family=Pacifico&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Dosis:wght@200..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Funnel+Sans:ital,wght@0,300..800;1,300..800&family=Story+Script&display=swap');
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+    color: #fff;
+}
+
+/* ===== Canvas Fireworks ===== */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+/* ===== Center ===== */
+.container {
+    position: absolute;
+    top: 0%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    /* controls spacing */
+    text-align: center;
+    z-index: 5;
+    max-width: 95vw;
+    padding: 20px;
+}
+
+
+h1 {
+    position: fixed;
+    top: 4vh;
+    line-height: 1.8;
+    font-size: 40px;
+    color: #ee1263;
+    text-shadow: 0 0 20px #ff4d6d;
+    text-decoration: underline;
+    font-family: "Pacifico", cursive;
+}
+
+
+/* Text */
+#text {
+    position: fixed;
+    top: 23vh;
+    font-family: "Funnel Sans", sans-serif;
+    font-size: 18px;
+    max-width: 90vw;
+    line-height: 1;
+    min-height: 120px;
+    color: black;
+}
+
+/* Cursor */
+#text::after {
+    content: "|";
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+
+.box {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-self: center;
+    align-items: center;
+    width: 80vw;
+    height: 55%;
+    top: 42vh;
+    z-index: -1;
+}
+
+.cake {
+    justify-self: center;
+    width: 55vw;
+}
+
+.rib {
+    position: absolute;
+    bottom: 25%;
+    width: 90vw;
+}
+
+/* ===== Balloons ===== */
+.balloon {
+    position: absolute;
+    bottom: -100px;
+    width: 40px;
+    height: 55px;
+    border-radius: 50%;
+    animation: floatUp linear infinite;
+}
+
+.balloon::after {
+    content: '';
+    position: absolute;
+    bottom: -14px;
+    left: 50%;
+    width: 2px;
+    height: 15px;
+    background: #fff;
+}
+
+.balloon:nth-child(1) {
+    left: 10%;
+    background: #ff4d6d;
+    animation-duration: 9s;
+}
+
+.balloon:nth-child(2) {
+    left: 30%;
+    background: #ffd166;
+    animation-duration: 11s;
+}
+
+.balloon:nth-child(3) {
+    left: 50%;
+    background: #ff8fab;
+    animation-duration: 10s;
+}
+
+.balloon:nth-child(4) {
+    left: 70%;
+    background: #c77dff;
+    animation-duration: 12s;
+}
+
+.balloon:nth-child(5) {
+    left: 90%;
+    background: #4cc9f0;
+    animation-duration: 8s;
+}
+
+/* ===== Confetti ===== */
+.confetti {
+    position: absolute;
+    width: 3px;
+    height: 6px;
+    top: -20px;
+    animation: fall linear infinite;
+}
+
+/* ===== Animations ===== */
+@keyframes flicker {
+    from {
+        transform: translateX(-50%) scale(1);
+    }
+
+    to {
+        transform: translateX(-50%) scale(.85);
+    }
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-120vh);
+    }
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(120vh) rotate(360deg);
+    }
+}
+
+.download-btn {
+    background: linear-gradient(to right, #ff3f7f, #f30957);
+    padding: 15px 28px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    font-family: "Dosis", sans-serif;
+    box-shadow: 0 0 15px rgba(240, 98, 146, 0.4);
+    display: flex;
+    justify-self: center;
+    position: absolute;
+    bottom: 10px;
+    z-index: 100;
+}
+
+.download-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(240, 98, 146, 0.6);
+    cursor: pointer;
+}
+
+@media (min-width: 1024px) {
+    .box {
+        width: 80vh;
+        height: 30vw;
+        top: 30vh;
+    }
+
+    .cake {
+        width: 40vh;
+    }
+
+    .rib {
+        bottom: 8vh;
+        width: 70vh;
+    }
+
+    #text {
+        top: 7vw;
+        max-width: 40vw;
+    }
+
+}
